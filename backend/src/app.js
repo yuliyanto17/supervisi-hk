@@ -22,7 +22,10 @@ const app = express();
 
 // CSP & HSTS dimatikan: server RS memakai HTTP, dan default helmet
 // (upgrade-insecure-requests) akan membuat browser memaksa HTTPS lalu gagal memuat aset.
-// Jika nanti di belakang Nginx, tambahkan app.set('trust proxy', 1).
+//
+// Di belakang Nginx (127.0.0.1): percayai X-Forwarded-For hanya dari loopback,
+// agar IP asli HP tercatat & rate limit tidak menganggap semua HP satu IP.
+app.set('trust proxy', 'loopback');
 app.use(helmet({
   contentSecurityPolicy: false,
   hsts: false,
